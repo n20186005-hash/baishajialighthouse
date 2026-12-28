@@ -1,5 +1,5 @@
 /* 白沙岬燈塔旅遊指南 — Service Worker */
-const CACHE_VERSION = 'baishajia-v1';
+const CACHE_VERSION = 'baishajia-v2';
 const PRECACHE_URLS = ['/', '/offline/', '/favicon.svg', '/site.webmanifest'];
 
 self.addEventListener('install', (event) => {

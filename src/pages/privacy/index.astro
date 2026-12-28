@@ -18,7 +18,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </section>
         <section>
           <h2 class="text-2xl font-extrabold text-ink">網站分析</h2>
-          <p class="mt-3">本站使用 Google Analytics 4 了解頁面瀏覽、裝置類型與大致流量來源，以改善內容與使用體驗。分析服務可能透過 Cookie 或類似技術處理去識別化的使用資料；本站設定匿名化 IP，且不主動蒐集可直接識別個人的表單資料。</p>
+          <p class="mt-3">經您同意後，本站使用 Google Analytics 4 了解頁面瀏覽、裝置類型與大致流量來源，以改善內容與使用體驗。分析服務可能使用 Cookie。您可以在本頁拒絕或隨時撤回同意。</p>
+          <div id="analytics-preferences-controls" class="mt-4" hidden>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" class="focus-ring rounded-full border border-ocean/20 px-4 py-2 text-sm font-bold text-ocean" data-analytics-allow>允許網站分析</button>
+              <button type="button" class="focus-ring rounded-full border border-ocean/20 px-4 py-2 text-sm font-bold text-ocean" data-analytics-deny data-decline="拒絕網站分析" data-withdraw="撤回網站分析同意">拒絕網站分析</button>
+            </div>
+            <p class="mt-2 text-sm" role="status" data-analytics-status data-off="網站分析已關閉。" data-on="已允許網站分析。" data-failed="網站分析已關閉，無法儲存您的選擇。">網站分析已關閉。</p>
+          </div>
+          <p class="mt-3"><a class="underline" href="https://policies.google.com/technologies/partner-sites">Google 如何使用資料</a></p>
         </section>
         <section>
           <h2 class="text-2xl font-extrabold text-ink">地圖與外部導航</h2>
