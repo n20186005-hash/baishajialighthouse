@@ -24,7 +24,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <button type="button" class="focus-ring rounded-full border border-ocean/20 px-4 py-2 text-sm font-bold text-ocean" data-analytics-allow>允許網站分析</button>
               <button type="button" class="focus-ring rounded-full border border-ocean/20 px-4 py-2 text-sm font-bold text-ocean" data-analytics-deny data-decline="拒絕網站分析" data-withdraw="撤回網站分析同意">拒絕網站分析</button>
             </div>
-            <p class="mt-2 text-sm" role="status" data-analytics-status data-off="網站分析已關閉。" data-on="已允許網站分析。" data-failed="網站分析已關閉，無法儲存您的選擇。">網站分析已關閉。</p>
+            <p class="mt-2 text-sm" role="status" data-analytics-status data-off="網站分析已關閉。" data-on="已允許網站分析。" data-preview="此預覽不啟用網站分析。"
+              data-allow-failed="無法儲存允許設定，網站分析維持關閉。"
+              data-session-only="網站分析已在此分頁關閉，但無法永久儲存。關閉分頁後重新開啟網站可能恢復舊設定。您可在瀏覽器清除此網站的資料。"
+              data-reload-risk="網站分析已在目前頁面關閉，但無法儲存這次選擇。重新整理後可能恢復舊設定。請在瀏覽器清除此網站的資料。">網站分析已關閉。</p>
           </div>
           <p class="mt-3"><a class="underline" href="https://policies.google.com/technologies/partner-sites">Google 如何使用資料</a></p>
         </section>
