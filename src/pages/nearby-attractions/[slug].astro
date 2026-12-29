@@ -47,6 +47,25 @@ const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList
   <section id="discover" class="section-pad bg-paper"><div class="site-shell"><SectionHeading eyebrow="探索景點" title={`走進${place.name}`} copy={place.intro}/><div class="mt-10 grid gap-5 md:grid-cols-2"><article class="soft-card p-7"><h3 class="text-xl font-extrabold">遊覽建議</h3><p class="mt-4 leading-8 text-ink/70">{place.visitTip}</p></article><article class="soft-card p-7"><h3 class="text-xl font-extrabold">景區特色與觀察重點</h3><p class="mt-4 leading-8 text-ink/70">{place.detail}</p></article></div></div></section>
   <section id="basic-info" class="section-pad bg-paper"><div class="site-shell"><SectionHeading eyebrow="行前速覽" title="基本資料"/><dl class="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3"><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">正式名稱</dt><dd class="mt-2 font-extrabold">{place.name}<span class="block mt-1 text-sm font-normal text-ink/60">{place.english}</span></dd></div><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">地址／地點範圍</dt><dd class="mt-2 font-bold">{place.district}</dd></div><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">景點類型</dt><dd class="mt-2 font-bold">{place.type}</dd></div><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">開放時間</dt><dd class="mt-2 font-bold">{place.hours}</dd></div><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">參觀費用</dt><dd class="mt-2 font-bold">{place.admission}</dd></div><div class="soft-card p-6"><dt class="text-sm font-bold text-ink/50">建議停留</dt><dd class="mt-2 font-bold">約 30–90 分鐘，依場域與步行距離調整</dd></div></dl></div></section>
   <section class="section-pad bg-foam"><div class="site-shell grid gap-7 md:grid-cols-3"><div><h2 class="section-title">開放時間</h2><p class="mt-4 leading-8 text-ink/70">{place.hours}</p><p class="mt-3 text-sm leading-7 text-ink/60">館舍、祭典、海岸與管制區可能各有不同安排，請以管理單位最新公告為準。</p></div><div><h2 class="section-title">門票價格</h2><p class="mt-4 leading-8 text-ink/70">{place.admission}</p><p class="mt-3 text-sm leading-7 text-ink/60">若參加專人導覽、體驗或租用設備，請另外查詢活動費用。</p></div><div><h2 class="section-title">交通方式</h2><p class="mt-4 leading-8 text-ink/70">{place.travelDetail}</p><a class="mt-3 inline-flex text-sm font-extrabold text-ocean underline" href="https://ebus.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">查詢桃園公車動態 ↗</a></div></div></section>
+  {place.slug === 'yongan-conch-cultural-park' && (
+    <section class="bg-foam pb-12 md:pb-16" aria-labelledby="conch-tour-heading">
+      <div class="site-shell">
+        <div class="soft-card p-5 sm:p-8">
+          <h2 id="conch-tour-heading" class="text-2xl font-extrabold text-ocean-deep">海螺文化園區與養蜂場私人導覽</h2>
+          <p class="mt-3 max-w-2xl leading-8 text-ink/80">想一起安排交通和導覽，可查看 Klook 的付費行程。行程可從台北或桃園指定地點集合，包含海螺文化體驗園區導覽及養蜂場參訪。若只想看園區建築或走走廣場，戶外公共區域可免費自助參觀。</p>
+          <a
+            class="focus-ring mt-5 inline-flex min-h-16 w-full items-center justify-center rounded-full bg-ocean-deep px-4 py-3 text-center text-lg leading-tight font-extrabold text-white hover:bg-ocean sm:w-auto sm:min-w-[18rem]"
+            href={'https://affiliate.klook.com/redirect?aid=150982&aff_adid=1718993&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F250311-taoyuan-yongan-conch-park-and-bee-farm-cultural-day-tour%2F'}
+            rel="sponsored"
+            aria-describedby="conch-tour-disclosure"
+          >
+            在 Klook 查看導覽方案
+          </a>
+          <p id="conch-tour-disclosure" class="mt-3 max-w-2xl text-sm leading-7 text-ink/70">透過此連結完成預訂，本站可能獲得佣金。前往 Klook 後，Cookie 及資料處理依 Klook 的政策。</p>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="section-pad bg-foam"><div class="site-shell"><SectionHeading eyebrow="發現魅力" title="歷史、建築與地景的故事"/><div class="mt-10 grid gap-5 md:grid-cols-2"><article class="soft-card p-8"><h3 class="text-xl font-extrabold">歷史與地方文化</h3><p class="mt-4 leading-8 text-ink/70">{place.history}</p></article><article class="soft-card p-8"><h3 class="text-xl font-extrabold">建築或地形特色</h3><p class="mt-4 leading-8 text-ink/70">{place.architecture}</p></article></div></div></section>
   <section class="section-pad bg-paper"><div class="site-shell"><SectionHeading eyebrow="遊覽路線" title="從白沙岬燈塔順遊的安排" copy="以下是建議順序，並非即時交通或固定班次；請依路況、開放時間與天候調整。"/><ol class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{place.route.map((step, i) => <li class="soft-card p-7"><span class="text-3xl font-black text-ocean">{String(i+1).padStart(2,'0')}</span><p class="mt-5 leading-7">{step}</p></li>)}</ol></div></section>
   <section class="section-pad bg-foam"><div class="site-shell grid gap-8 md:grid-cols-2"><div><h2 class="section-title">遊覽須知</h2><p class="mt-5 leading-8 text-ink/70">{place.visitTip}</p><p class="mt-4 text-sm leading-7 text-ink/60">尊重現場標示、管理規範及其他訪客；海岸與潮間帶景點尤其需要留意風勢、潮汐和安全區域。</p></div><div><h2 class="section-title">拍照機位</h2><p class="mt-5 leading-8 text-ink/70">{place.photo}</p><p class="mt-4 leading-8 text-ink/70">{place.architecture}</p></div></div></section>
